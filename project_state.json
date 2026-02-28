@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Design a weird multilevel game with LAN multiplayer player matching, in-game payouts/rewards, ad slots populated with royalty-free stock ad content (including specified brand-style categories), and optional A-coin purchase packages that boost payouts.",
+  "architectural_notes": [
+    "Plan for modular ad-slot system (multiple placements, swappable creatives).",
+    "LAN matchmaking/session discovery layer for local network multiplayer.",
+    "Economy layer: payouts/rewards + A-coin purchases that modify payout multipliers."
+  ],
+  "known_issues": [
+    "Using real brand names and sourcing 'free stock' ads from the internet may create licensing/trademark/copyright compliance risk; requires verified rights/approved assets."
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Weird arcade game logo, surreal mascot style (weird-arcade-logo.dim_512x512.png)\n- Surreal arcade menu background, collage-like, high contrast (menu-bg.dim_1920x1080.png)\n- In-game billboard frame texture, grungy sci-fi (billboard-frame.dim_1024x512.png)\n- Brand-safe beverage ad creative, retro soda style (ad-coke-style.dim_1024x576.png)\n- Brand-safe tea/fruit drink ad creative, playful label style (ad-snapple-style.dim_1024x576.png)\n- Brand-safe chips/snacks ad creative, bold crunchy style (ad-frito-lay-style.dim_1024x576.png)\n- Brand-safe department store ad creative, vintage catalog style (ad-sears-style.dim_1024x576.png)\n- Brand-safe department store ad creative, upscale sale flyer style (ad-macys-style.dim_1024x576.png)\n- Brand-safe warehouse club ad creative, bulk savings style (ad-costco-style.dim_1024x576.png)\n- Brand-safe board game ad creative, family tabletop vibe (ad-milton-bradley-style.dim_1024x576.png)\n- Brand-safe kids toys ad creative, primary colors playful (ad-fisher-price-style.dim_1024x576.png)\n- Video game commercial title card style ad creative, arcade neon vibe (ad-videogame-commercial-style.dim_1024x576.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-playable-weird-themed-game-loop-with-multiple-levels-where-each-level-has-clear-objectives-win-lose-conditions-and-progression-to-the-next-level-with-the-ability-to-replay-levels",
+      "title": "Create a playable weird-themed game loop with multiple levels, where each level has clear objectives, win/lose conditions, and progression to the next level, with the ability to replay levels.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-reward-payout-mechanics-that-grant-players-an-in-game-money-balance-during-gameplay-e-g-earned-per-objective-completion-and-or-performance-and-display-the-balance-prominently-in-the-ui-with-a-reward-history-log",
+      "title": "Implement reward/payout mechanics that grant players an in-game “money” balance during gameplay (e.g., earned per objective completion and/or performance), and display the balance prominently in the UI with a reward history log.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-advertising-slots-throughout-the-gameplay-experience-e-g-pre-level-mid-level-post-level-and-menu-placements-and-rotate-ads-from-a-curated-library-of-royalty-free-rights-cleared-assets-stored-locally-in-the-app",
+      "title": "Add advertising slots throughout the gameplay experience (e.g., pre-level, mid-level, post-level, and menu placements) and rotate ads from a curated library of royalty-free/rights-cleared assets stored locally in the app.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-ad-category-coverage-matching-snapple-coke-frito-lay-sears-macys-costco-milton-bradley-fisher-price-and-video-game-commercials-using-brand-safe-rights-cleared-non-infringing-brand-inspired-creatives-no-official-logos-trademarks-unless-the-asset-license-explicitly-permits",
+      "title": "Provide ad category coverage matching: Snapple, Coke, Frito-Lay, Sears, Macys, Costco, Milton Bradley, Fisher-Price, and Video Game Commercials, using brand-safe, rights-cleared, non-infringing “brand-inspired” creatives (no official logos/trademarks unless the asset license explicitly permits).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-track-ad-impressions-during-gameplay-and-compute-a-simple-ad-revenue-counter-simulated-that-contributes-to-or-is-displayed-alongside-the-player-s-payout-metrics-without-requiring-third-party-ad-networks",
+      "title": "Track ad impressions during gameplay and compute a simple “ad revenue” counter (simulated) that contributes to (or is displayed alongside) the player’s payout metrics, without requiring third-party ad networks.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-multiplayer-option-with-player-matching-suitable-for-lan-style-play-players-can-create-join-a-match-using-a-room-code-see-lobby-status-and-start-a-synchronized-session-when-all-players-are-ready",
+      "title": "Add a multiplayer option with player matching suitable for LAN-style play: players can create/join a match using a room code, see lobby status, and start a synchronized session when all players are ready.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coins-purchase-package-options-inside-the-game-and-apply-a-payout-boost-effect-when-purchased-e-g-multiplier-or-bonus-per-reward-event-including-clear-ui-showing-available-packages-and-the-active-boost",
+      "title": "Implement “A-coins” purchase package options inside the game and apply a payout boost effect when purchased (e.g., multiplier or bonus per reward event), including clear UI showing available packages and the active boost.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-cohesive-weird-visual-theme-colors-typography-ui-components-game-feel-and-apply-it-consistently-across-menus-gameplay-hud-lobbies-and-results-screens-avoid-default-template-styling",
+      "title": "Add a cohesive “weird” visual theme (colors, typography, UI components, game feel) and apply it consistently across menus, gameplay HUD, lobbies, and results screens (avoid default/template styling).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-assets-pipeline-for-generated-curated-images-store-required-images-in-frontend-public-assets-generated-and-reference-them-from-the-ui-for-game-art-and-ad-creatives",
+      "title": "Add an assets pipeline for generated/curated images: store required images in frontend/public/assets/generated and reference them from the UI for game art and ad creatives.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create multilevel game structure/progression (multiple levels with progression and replayability).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add LAN multiplayer option with player matching for multiplayer sessions.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement reward/payout mechanics that give players money/rewards during gameplay.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add in-game advertising slots throughout the experience using interchangeable placements populated by free/royalty-free stock content.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Support A-coin purchase packages (IAP-style) that boost player payout if purchased.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Include advertising slot categories referencing Snapple, Coke, Frito-Lay, Sears, Macys, Costco, Milton Bradley, Fisher-Price, and video game commercials.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Weird Payout Arcade",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

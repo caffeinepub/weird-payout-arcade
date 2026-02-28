@@ -1,0 +1,383 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Weird Payout Arcade — Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a 2D weird-themed multi-level playable game loop (3+ levels) with objectives, win/lose conditions, level progression, and per-level replay.",
+      "acceptanceCriteria": [
+        "Players can start a new game and play through at least 3 distinct levels with increasing difficulty or variation.",
+        "Each level has a displayed objective and an end-of-level result screen (win/lose + rewards).",
+        "Players can replay a completed level without resetting the entire game."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/game/levels.ts",
+          "operation": "create",
+          "description": "Create 3+ distinct level definitions (objective text, win/lose conditions, difficulty variation) and a small deterministic seeding mechanism for repeatable runs."
+        },
+        {
+          "path": "frontend/src/game/gameTypes.ts",
+          "operation": "create",
+          "description": "Add shared game types (level state, objective progress, win/lose result) used across gameplay, results, and replay."
+        },
+        {
+          "path": "frontend/src/game/GameView.tsx",
+          "operation": "create",
+          "description": "Implement the core playable 2D game loop UI: start/pause, objective display, win/lose detection, and in-run controls (including replay current level). Use shadcn-ui components (e.g., buttons/cards/dialogs) for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ResultsView.tsx",
+          "operation": "create",
+          "description": "Create an end-of-level results screen component that displays win/lose and the rewards earned for the level, with actions to proceed to next level or replay. Use shadcn-ui components (e.g., dialog/card/button) for structure; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Add app-level screen flow and wiring for menu → gameplay → results, including level selection/replay for completed levels. Ensure the game loop is reachable and no created views are orphaned. Use shadcn-ui layout primitives where appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add deterministic in-game payout balance with prominent HUD display and reward history log, with persistence across refreshes (backend when available, local fallback).",
+      "acceptanceCriteria": [
+        "Gameplay actions (e.g., completing objectives) increase an in-game payout balance deterministically.",
+        "The UI shows current payout balance and a recent history list of earnings events.",
+        "Balances persist for a signed-in user across refreshes (or across sessions if auth is enabled)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/state/usePayoutState.ts",
+          "operation": "create",
+          "description": "Implement a payout state hook that updates balance deterministically from gameplay events, maintains a recent reward history list, and persists state across refreshes (use backend when authenticated/available via existing actor hook, otherwise localStorage fallback)."
+        },
+        {
+          "path": "frontend/src/components/HudBar.tsx",
+          "operation": "create",
+          "description": "Create a prominent HUD component showing current in-game payout balance, any active boost indicator, and a compact recent earnings ticker. Use shadcn-ui components (e.g., badge/separator/card) for consistent styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/RewardHistoryPanel.tsx",
+          "operation": "create",
+          "description": "Add a reward history log panel for recent earnings events (type, timestamp, amount), intended for menu/results screens. Use shadcn-ui components (e.g., scroll area/table/card) if available; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/GameView.tsx",
+          "operation": "modify",
+          "description": "Wire deterministic payout events into gameplay objective completion and pass updates to the payout state hook; render the HUD balance prominently during play. Use shadcn-ui components as needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ResultsView.tsx",
+          "operation": "modify",
+          "description": "Show earned rewards for the level and the updated cumulative payout balance; include clear labeling that payouts are in-game/simulated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add 4+ rotating ad placements across the experience, using a curated local ad library (no runtime external fetch) and ensuring ads do not disrupt gameplay.",
+      "acceptanceCriteria": [
+        "There are at least 4 ad placements across the experience (e.g., menu banner, interstitial between levels, in-level billboard, results screen).",
+        "Ads rotate without breaking gameplay and are selectable from a defined ad library.",
+        "Ad assets are loaded from static files (not fetched from random external URLs at runtime)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/ads/adLibrary.ts",
+          "operation": "create",
+          "description": "Define the local curated ad library metadata (ad id, category label, local static asset path, optional copy) used for rotation and placement selection. Ensure all creatives point to checked-in static files only."
+        },
+        {
+          "path": "frontend/src/ads/AdSlot.tsx",
+          "operation": "create",
+          "description": "Implement a reusable AdSlot component supporting placements (menu banner, interstitial, in-level billboard, results) and rotation from the local ad library. Use shadcn-ui components for framing/modals where appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/GameView.tsx",
+          "operation": "modify",
+          "description": "Add an in-level billboard-style ad placement that rotates without interfering with input/gameplay; visually frame it using the generated billboard texture asset. Use shadcn-ui components only for surrounding UI chrome; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ResultsView.tsx",
+          "operation": "modify",
+          "description": "Add a post-level ad placement (results screen) and ensure rotation works without blocking navigation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire additional placements: a menu/banner placement and an interstitial between levels (pre-level or post-level) using AdSlot. Ensure ads load from local static assets and never from external URLs at runtime."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Ensure ad library covers all requested category labels with brand-safe, rights-cleared, non-infringing creatives and provide a debug category selector for testing rotation.",
+      "acceptanceCriteria": [
+        "The ad library includes at least 1 creative per requested category label.",
+        "No ad creative includes official brand logos or trademarked slogans unless accompanied by verified rights/permission and documented in the repository.",
+        "The UI can filter/rotate ads by category label for testing (e.g., a debug selector in a non-production panel)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/ads/adLibrary.ts",
+          "operation": "modify",
+          "description": "Add category labels for: Snapple, Coke, Frito-Lay, Sears, Macys, Costco, Milton Bradley, Fisher-Price, and Video Game Commercials; ensure each category maps to at least one local generated creative and uses brand-inspired, non-infringing naming/copy."
+        },
+        {
+          "path": "frontend/src/ads/AdDebugPanel.tsx",
+          "operation": "create",
+          "description": "Create a non-production/debug UI panel to filter/select ad category and force-rotate ads for testing. Use shadcn-ui components (e.g., select/tabs/switch) to keep the panel consistent; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the AdDebugPanel behind a clearly labeled debug toggle (e.g., hidden behind a menu action) so it is not part of the default player flow."
+        },
+        {
+          "path": "frontend/public/assets/generated/AD_ASSET_LICENSES.md",
+          "operation": "create",
+          "description": "Add a lightweight documentation file describing that generated creatives are brand-safe/original and must not include official logos/slogans; include a checklist section for license/source verification when replacing placeholders with real rights-cleared assets."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Track ad impressions per placement with timestamps and compute/display a simulated ad-revenue counter alongside payout metrics (no third-party ad networks).",
+      "acceptanceCriteria": [
+        "Each time an ad placement is shown, an impression event is recorded with timestamp, placement, and ad ID.",
+        "The UI displays a running simulated ad-revenue total (app-level and/or per-player).",
+        "The backend exposes query methods to retrieve impression counts and simulated revenue totals."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/ads/useAdTracking.ts",
+          "operation": "create",
+          "description": "Implement a frontend ad tracking hook that records impression events (timestamp, placement, ad id) when an AdSlot renders/shows, computes simulated revenue increments, and persists locally while also calling backend tracking when available via existing actor hook."
+        },
+        {
+          "path": "frontend/src/ads/AdSlot.tsx",
+          "operation": "modify",
+          "description": "Wire AdSlot to call the ad tracking hook whenever a placement is shown/rotated, ensuring an impression event is recorded with placement and ad id."
+        },
+        {
+          "path": "frontend/src/components/HudBar.tsx",
+          "operation": "modify",
+          "description": "Display a running simulated ad-revenue total alongside the player's in-game payout balance, clearly labeled as simulated."
+        },
+        {
+          "path": "frontend/src/components/AdMetricsPanel.tsx",
+          "operation": "create",
+          "description": "Add an optional panel (menu/debug) that summarizes impression counts by placement and total simulated revenue, sourced from the tracking hook. Use shadcn-ui components (e.g., card/table) for presentation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the AdMetricsPanel into a menu/debug area so it is accessible for testing but does not interrupt gameplay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add LAN-style multiplayer matchmaking via room code with create/join, lobby roster, ready-up, and synchronized match start labeling it as “Room Code (LAN-style)”.",
+      "acceptanceCriteria": [
+        "Players can create a room and receive a join code.",
+        "A second player can join by entering the code and appears in the lobby roster.",
+        "Both players can ready-up and start the match; the game state starts from the same level/seed for all players.",
+        "If true LAN discovery is not feasible in-browser, the UI labels the feature as “Room Code (LAN-style)” and works on the same network or across networks via the app backend."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/multiplayer/roomTypes.ts",
+          "operation": "create",
+          "description": "Add minimal shared types/state for room code flow, lobby status, ready status, and shared start seed/level index for synchronized start."
+        },
+        {
+          "path": "frontend/src/multiplayer/LobbyView.tsx",
+          "operation": "create",
+          "description": "Implement lobby UI: create room, show join code, join room by code, display lobby status/roster placeholders, ready-up, and start match actions. Label the feature as “Room Code (LAN-style)”. Use shadcn-ui components (inputs/buttons/cards) for UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/multiplayer/useRoom.ts",
+          "operation": "create",
+          "description": "Implement a hook to manage room lifecycle (create/join/poll status/ready) using the existing actor hook when available and maintaining local UI state; include synchronized start parameters (level/seed) distributed to the game view."
+        },
+        {
+          "path": "frontend/src/game/GameView.tsx",
+          "operation": "modify",
+          "description": "Accept an optional multiplayer start configuration (room code + seed/level) and initialize the game from the same seed/level for all players when started from the lobby."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire navigation to the LobbyView from the main menu and route the lobby ‘Start’ action into the gameplay screen with synchronized seed/level."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add simulated A-coin package purchases (3+ packages) that activate a payout boost effect, with clear UI showing packages, balances, active boost, and persistence across refreshes.",
+      "acceptanceCriteria": [
+        "The UI lists at least 3 A-coin packages (e.g., Small/Medium/Large) with prices labeled as in-game/simulated unless real payment is implemented.",
+        "Purchasing a package increases the player’s A-coin balance and activates a defined payout boost effect.",
+        "The payout boost measurably increases earnings and is shown in the HUD/results screen.",
+        "Purchase and balances persist for the user across refreshes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/shop/aCoinPackages.ts",
+          "operation": "create",
+          "description": "Define at least 3 A-coin packages with simulated prices, A-coin amounts, and the boost effect parameters (e.g., multiplier percentage) to be applied to reward events."
+        },
+        {
+          "path": "frontend/src/shop/ShopView.tsx",
+          "operation": "create",
+          "description": "Implement the A-coins purchase UI listing packages and showing current A-coin balance and active boost status, clearly labeled as in-game/simulated (no real-money claims). Use shadcn-ui components (cards/buttons/badges) for consistent presentation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/state/useBoostState.ts",
+          "operation": "create",
+          "description": "Create a hook that manages A-coin balance, active boost status, and persistence across refreshes (backend when available via actor hook, otherwise localStorage fallback)."
+        },
+        {
+          "path": "frontend/src/state/usePayoutState.ts",
+          "operation": "modify",
+          "description": "Apply the active payout boost effect to reward events so earnings measurably increase; ensure reward history entries indicate boosted amounts or boost attribution."
+        },
+        {
+          "path": "frontend/src/components/HudBar.tsx",
+          "operation": "modify",
+          "description": "Show A-coin balance and active boost indicator in the HUD so players can see the boost during gameplay. Use shadcn-ui badges/icons if available; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/ResultsView.tsx",
+          "operation": "modify",
+          "description": "Display how the boost impacted the end-of-level rewards (e.g., base vs boosted) and keep labeling as simulated."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the ShopView into the menu flow (no new unrelated pages), and ensure returning to gameplay preserves balances/boost state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply a cohesive weird visual theme across menu, gameplay HUD, lobbies, and results (avoid default/template styling; avoid blue/purple as primary).",
+      "acceptanceCriteria": [
+        "App uses a consistent theme (color palette, typography choices, component styling) across all screens.",
+        "Menus, lobby, and gameplay screens look intentionally designed rather than template-default.",
+        "Theme does not rely on blue/purple as the primary palette unless explicitly requested later."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling with a cohesive weird theme (non-blue/purple primary palette), including base typography, background treatment, and consistent component surface styling. Ensure it supports all screens consistently and does not rely on template-default styles."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend/adjust theme tokens (colors, fonts, shadows) to support the weird theme consistently across the app while staying compatible with existing Tailwind/shadcn conventions."
+        },
+        {
+          "path": "frontend/src/components/WeirdLayout.tsx",
+          "operation": "create",
+          "description": "Create an app layout wrapper that applies consistent weird theme framing (background, header area, spacing) for menu, lobby, gameplay, and results. Use shadcn-ui layout-friendly components as needed; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap primary screens with WeirdLayout and ensure consistent navigation styling across menu, lobby, gameplay, results, and shop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add a frontend assets pipeline for generated/curated images stored under frontend/public/assets/generated and reference them from UI for game art and ad creatives.",
+      "acceptanceCriteria": [
+        "All required images exist under frontend/public/assets/generated and load successfully in the UI.",
+        "No backend endpoints are used to serve images.",
+        "If any external sources are used during development, final build uses local checked-in assets only."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/weird-arcade-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/weird-arcade-logo.dim_512x512.png (checked in as a static file) for the app logo."
+        },
+        {
+          "path": "frontend/public/assets/generated/menu-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/menu-bg.dim_1920x1080.png (checked in as a static file) for the menu background."
+        },
+        {
+          "path": "frontend/public/assets/generated/billboard-frame.dim_1024x512.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/billboard-frame.dim_1024x512.png (checked in as a static file) for in-game billboard framing."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-coke-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-coke-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-snapple-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-snapple-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-frito-lay-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-frito-lay-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-sears-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-sears-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-macys-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-macys-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-costco-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-costco-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-milton-bradley-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-milton-bradley-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-fisher-price-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-fisher-price-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/public/assets/generated/ad-videogame-commercial-style.dim_1024x576.png",
+          "operation": "create",
+          "description": "Add the generated image asset at frontend/public/assets/generated/ad-videogame-commercial-style.dim_1024x576.png (checked in as a static file) for brand-safe category coverage."
+        },
+        {
+          "path": "frontend/src/ads/adLibrary.ts",
+          "operation": "modify",
+          "description": "Reference the exact generated image asset paths under frontend/public/assets/generated for each ad creative so ads are always loaded locally (no runtime external fetch)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire frontend/public/assets/generated/weird-arcade-logo.dim_512x512.png and frontend/public/assets/generated/menu-bg.dim_1920x1080.png into the menu UI so the generated assets are visibly used in-app."
+        },
+        {
+          "path": "frontend/src/game/GameView.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/billboard-frame.dim_1024x512.png within the in-level ad billboard placement so the asset is used in gameplay UI."
+        }
+      ]
+    }
+  ]
+}

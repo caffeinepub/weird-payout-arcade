@@ -1,0 +1,203 @@
+{
+  "kind": "build_request",
+  "title": "Weird Multilevel Ad-Supported Reward Game with Matchmaking and A-Coin Boosts",
+  "projectName": "Weird Payout Arcade",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a playable weird-themed game loop with multiple levels, where each level has clear objectives, win/lose conditions, and progression to the next level, with the ability to replay levels.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "Make the game multilevels"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players can start a new game and play through at least 3 distinct levels with increasing difficulty or variation.",
+        "Each level has a displayed objective and an end-of-level result screen (win/lose + rewards).",
+        "Players can replay a completed level without resetting the entire game."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement reward/payout mechanics that grant players an in-game “money” balance during gameplay (e.g., earned per objective completion and/or performance), and display the balance prominently in the UI with a reward history log.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "money is given away in addition to advertising revenue recieved by advertisments throughout the experience"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gameplay actions (e.g., completing objectives) increase an in-game payout balance deterministically.",
+        "The UI shows current payout balance and a recent history list of earnings events.",
+        "Balances persist for a signed-in user across refreshes (or across sessions if auth is enabled)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add advertising slots throughout the gameplay experience (e.g., pre-level, mid-level, post-level, and menu placements) and rotate ads from a curated library of royalty-free/rights-cleared assets stored locally in the app.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "advertising revenue recieved by advertisments throughout the experience",
+          "include ; \n snapple , ,coke ,frito-lay ,sears , macys , costco miltonBradley, fisher-Price, and videogame commercials in the advertising slots culled from free stock you find on the internet in databases."
+        ]
+      },
+      "acceptanceCriteria": [
+        "There are at least 4 ad placements across the experience (e.g., menu banner, interstitial between levels, in-level billboard, results screen).",
+        "Ads rotate without breaking gameplay and are selectable from a defined ad library.",
+        "Ad assets are loaded from static files (not fetched from random external URLs at runtime)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide ad category coverage matching: Snapple, Coke, Frito-Lay, Sears, Macys, Costco, Milton Bradley, Fisher-Price, and Video Game Commercials, using brand-safe, rights-cleared, non-infringing “brand-inspired” creatives (no official logos/trademarks unless the asset license explicitly permits).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "include ; \n snapple , ,coke ,frito-lay ,sears , macys , costco miltonBradley, fisher-Price, and videogame commercials in the advertising slots culled from free stock you find on the internet in databases."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The ad library includes at least 1 creative per requested category label.",
+        "No ad creative includes official brand logos or trademarked slogans unless accompanied by verified rights/permission and documented in the repository.",
+        "The UI can filter/rotate ads by category label for testing (e.g., a debug selector in a non-production panel)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Track ad impressions during gameplay and compute a simple “ad revenue” counter (simulated) that contributes to (or is displayed alongside) the player’s payout metrics, without requiring third-party ad networks.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "advertising revenue recieved by advertisments throughout the experience"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each time an ad placement is shown, an impression event is recorded with timestamp, placement, and ad ID.",
+        "The UI displays a running simulated ad-revenue total (app-level and/or per-player).",
+        "The backend exposes query methods to retrieve impression counts and simulated revenue totals."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a multiplayer option with player matching suitable for LAN-style play: players can create/join a match using a room code, see lobby status, and start a synchronized session when all players are ready.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "with a multiplayer option( lan) to be used for player matching"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players can create a room and receive a join code.",
+        "A second player can join by entering the code and appears in the lobby roster.",
+        "Both players can ready-up and start the match; the game state starts from the same level/seed for all players.",
+        "If true LAN discovery is not feasible in-browser, the UI labels the feature as “Room Code (LAN-style)” and works on the same network or across networks via the app backend."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement “A-coins” purchase package options inside the game and apply a payout boost effect when purchased (e.g., multiplier or bonus per reward event), including clear UI showing available packages and the active boost.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "instigate some purchases of A coins package options which boost the payout if purchased"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI lists at least 3 A-coin packages (e.g., Small/Medium/Large) with prices labeled as in-game/simulated unless real payment is implemented.",
+        "Purchasing a package increases the player’s A-coin balance and activates a defined payout boost effect.",
+        "The payout boost measurably increases earnings and is shown in the HUD/results screen.",
+        "Purchase and balances persist for the user across refreshes."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add a cohesive “weird” visual theme (colors, typography, UI components, game feel) and apply it consistently across menus, gameplay HUD, lobbies, and results screens (avoid default/template styling).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "Weird design me a game"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses a consistent theme (color palette, typography choices, component styling) across all screens.",
+        "Menus, lobby, and gameplay screens look intentionally designed rather than template-default.",
+        "Theme does not rely on blue/purple as the primary palette unless explicitly requested later."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add an assets pipeline for generated/curated images: store required images in frontend/public/assets/generated and reference them from the UI for game art and ad creatives.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-0"
+        ],
+        "quotes": [
+          "culled from free stock you find on the internet in databases"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required images exist under frontend/public/assets/generated and load successfully in the UI.",
+        "No backend endpoints are used to serve images.",
+        "If any external sources are used during development, final build uses local checked-in assets only."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (single-actor architecture).",
+    "Do not edit files under frontend immutable paths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui); compose or wrap them instead.",
+    "Do not fetch or embed copyrighted/trademarked brand advertisements without verified rights; use rights-cleared or original brand-safe creatives and document their licenses/sources.",
+    "No third-party ad network integration; ad impressions and revenue must be simulated locally/in-backend.",
+    "If real-money payouts or real-money purchases are not implemented, all UI must clearly label payouts and purchases as in-game/simulated. (No unapproved financial claims.)"
+  ],
+  "nonGoals": [
+    "Implementing real-world cash payouts, banking, escrow, or money transmitter functionality.",
+    "Integrating external ad platforms (Google Ads, etc.) or scraping/downloading ads dynamically from the internet at runtime.",
+    "Implementing true network-layer LAN discovery/peer-to-peer WebRTC voice/chat.",
+    "Using official brand logos/slogans without explicit permission and documented licensing."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Weird arcade game logo, surreal mascot style (weird-arcade-logo.dim_512x512.png)",
+      "Surreal arcade menu background, collage-like, high contrast (menu-bg.dim_1920x1080.png)",
+      "In-game billboard frame texture, grungy sci-fi (billboard-frame.dim_1024x512.png)",
+      "Brand-safe beverage ad creative, retro soda style (ad-coke-style.dim_1024x576.png)",
+      "Brand-safe tea/fruit drink ad creative, playful label style (ad-snapple-style.dim_1024x576.png)",
+      "Brand-safe chips/snacks ad creative, bold crunchy style (ad-frito-lay-style.dim_1024x576.png)",
+      "Brand-safe department store ad creative, vintage catalog style (ad-sears-style.dim_1024x576.png)",
+      "Brand-safe department store ad creative, upscale sale flyer style (ad-macys-style.dim_1024x576.png)",
+      "Brand-safe warehouse club ad creative, bulk savings style (ad-costco-style.dim_1024x576.png)",
+      "Brand-safe board game ad creative, family tabletop vibe (ad-milton-bradley-style.dim_1024x576.png)",
+      "Brand-safe kids toys ad creative, primary colors playful (ad-fisher-price-style.dim_1024x576.png)",
+      "Video game commercial title card style ad creative, arcade neon vibe (ad-videogame-commercial-style.dim_1024x576.png)"
+    ],
+    "edits": []
+  }
+}

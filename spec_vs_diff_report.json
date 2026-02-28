@@ -1,0 +1,119 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T18:43:25.700Z",
+  "summary": "Diff adds a frontend game shell (levels, HUD, results screen), an ad library with a debug filter panel, local simulated ad tracking, and a single Motoko actor with player/reward/adRevenue/room primitives. Several acceptance-criteria details are not evidenced (notably loss conditions, ad impression schema + backend queries, A-coin packages/persistence, and full multiplayer readiness/synchronization).",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Each level has clear win/lose conditions and an end-of-level result screen (win/lose + rewards).",
+      "reason": "ResultsView only shows a 'Level Complete!' flow; no lose condition or lose results screen is evidenced in the provided diffs.",
+      "evidence": [
+        "frontend/src/game/ResultsView.tsx",
+        "frontend/src/game/GameView.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Balances persist for a signed-in user across refreshes/sessions, and UI shows a recent history list of earnings events.",
+      "reason": "RewardHistoryPanel references usePayoutState, but the diff does not include the implementation showing persistence (e.g., backend sync or localStorage) or deterministic earning rules tied to gameplay objectives beyond a simulated interval loop.",
+      "evidence": [
+        "frontend/src/components/RewardHistoryPanel.tsx",
+        "frontend/src/game/GameView.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "At least 4 ad placements across the experience (menu banner, interstitial between levels, in-level billboard, results screen).",
+      "reason": "AdSlot supports four placement types, but the diff evidence only shows an ad on the results screen and a debug preview using 'menu-banner'. The actual in-level billboard and interstitial placements are not evidenced in the shown UI flows.",
+      "evidence": [
+        "frontend/src/ads/AdSlot.tsx",
+        "frontend/src/game/ResultsView.tsx",
+        "frontend/src/ads/AdDebugPanel.tsx",
+        "frontend/src/game/GameView.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Document licenses/sources and ensure creatives are rights-cleared/brand-safe; avoid official trademarks/logos unless permission is documented.",
+      "reason": "The diff shows category labels and local asset paths, but no documentation of licenses/sources/permissions is evidenced in the provided files.",
+      "evidence": [
+        "frontend/src/ads/adLibrary.ts"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Record each ad impression with timestamp, placement, and ad ID; backend exposes query methods to retrieve impression counts and simulated revenue totals.",
+      "reason": "Frontend records timestamp/placement/adId in local state/localStorage, but the backend method shown only accepts an amount and does not include timestamp/placement/adId, nor are any backend query methods for impressions/revenue evidenced.",
+      "evidence": [
+        "frontend/src/ads/useAdTracking.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Multiplayer room-code matchmaking with lobby roster, ready-up, and synchronized start from the same level/seed for all players.",
+      "reason": "LobbyView references useRoom and includes UI for create/join and a local seed generation, but the diff does not include the useRoom implementation or backend APIs proving roster display, ready status handling, and synchronized start behavior.",
+      "evidence": [
+        "frontend/src/multiplayer/LobbyView.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Provide at least 3 A-coin packages with simulated prices, purchasing increases A-coin balance, activates a defined payout boost, and persists across refreshes.",
+      "reason": "HUD references A-coins via useBoostState, and backend has a boolean purchaseBoost(), but no A-coin balance, package catalog/pricing UI, or persistence mechanism is evidenced in the shown diffs.",
+      "evidence": [
+        "frontend/src/components/HudBar.tsx",
+        "frontend/src/game/GameView.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "All required images exist under frontend/public/assets/generated and are referenced from the UI.",
+      "reason": "UI references assets under /assets/generated, but the diff summary does not show the actual image files under frontend/public/assets/generated (they may be in omitted files). Cannot confirm the requirement is fully met from provided evidence.",
+      "evidence": [
+        "frontend/src/ads/adLibrary.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.55,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/ads/AdDebugPanel.tsx",
+    "frontend/src/ads/AdSlot.tsx",
+    "frontend/src/ads/adLibrary.ts",
+    "frontend/src/ads/useAdTracking.ts",
+    "frontend/src/components/AdMetricsPanel.tsx",
+    "frontend/src/components/HudBar.tsx",
+    "frontend/src/components/RewardHistoryPanel.tsx",
+    "frontend/src/components/WeirdLayout.tsx",
+    "frontend/src/game/GameView.tsx",
+    "frontend/src/game/ResultsView.tsx",
+    "frontend/src/game/gameTypes.ts",
+    "frontend/src/game/levels.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/multiplayer/LobbyView.tsx",
+    "frontend/src/multiplayer/roomTypes.ts",
+    "frontend/src/multiplayer/useRoom.ts",
+    "frontend/src/pages/MenuView.tsx",
+    "frontend/src/shop/ShopView.tsx",
+    "frontend/src/shop/aCoinPackages.ts",
+    "frontend/src/state/useBoostState.ts",
+    "frontend/src/state/usePayoutState.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
